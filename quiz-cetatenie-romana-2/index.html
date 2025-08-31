@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Cetățenie Română - Pregătire Quotidiană</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Homepage -->
+        <div id="homepage" class="homepage">
+            <header class="homepage-header">
+                <h1>Quiz Cetățenie Română</h1>
+                <h2>Pregătire Quotidiană</h2>
+                <p class="subtitle">455 de întrebări zilnice pentru pregătirea testului de cetățenie</p>
+            </header>
+
+            <div class="homepage-content">
+                <div class="date-display">
+                    <h3 id="current-date"></h3>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h4>Întrebări Disponibile</h4>
+                        <span class="stat-number" id="total-questions">0</span>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Categorii Acoperite</h4>
+                        <span class="stat-number">4</span>
+                    </div>
+                </div>
+
+                <button class="btn btn--primary btn--lg start-quiz-btn" id="start-quiz">
+                    Începe Quiz-ul de Azi
+                </button>
+
+                <div class="instructions">
+                    <h3>Cum să folosești aplicația:</h3>
+                    <ul>
+                        <li>Apasă butonul pentru a începe quiz-ul zilnic</li>
+                        <li>Vei primi întrebări din toate categoriile importante</li>
+                        <li>Citește întrebarea și gândește-te la răspuns</li>
+                        <li>Apasă "Arată Răspunsul" pentru a vedea răspunsul corect</li>
+                        <li>Marchează dacă ai răspuns corect sau greșit</li>
+                        <li>Continuă până la finalul quiz-ului</li>
+                    </ul>
+                </div>
+
+                <div class="categories">
+                    <h3>Categoriile incluse:</h3>
+                    <div class="category-list">
+                        <span class="category-tag">Istoria României</span>
+                        <span class="category-tag">Geografia României</span>
+                        <span class="category-tag">Cultură și Civilizație</span>
+                        <span class="category-tag">Constituția României</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quiz Interface -->
+        <div id="quiz-interface" class="quiz-interface hidden">
+            <div class="quiz-header">
+                <div class="progress-info">
+                    <span id="question-counter">Întrebarea 1/455</span>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                </div>
+                <button class="btn btn--outline btn--sm" id="restart-quiz">Restart Quiz</button>
+            </div>
+
+            <div class="quiz-content">
+                <div class="question-card card">
+                    <div class="question-category">
+                        <span class="category-badge" id="question-category"></span>
+                    </div>
+                    <div class="question-text">
+                        <h3 id="question-text"></h3>
+                    </div>
+                    
+                    <div class="answer-section" id="answer-section">
+                        <div class="answer-text hidden" id="answer-text">
+                            <h4>Răspuns:</h4>
+                            <p id="answer-content"></p>
+                        </div>
+                        
+                        <div class="quiz-actions">
+                            <button class="btn btn--secondary" id="show-answer">Arată Răspunsul</button>
+                            <button class="btn btn--secondary hidden" id="hide-answer">Ascunde Răspunsul</button>
+                        </div>
+                        
+                        <div class="self-assessment hidden" id="self-assessment">
+                            <p>Ai răspuns corect?</p>
+                            <div class="assessment-buttons">
+                                <button class="btn btn--success" id="mark-correct">✓ Corect</button>
+                                <button class="btn btn--error" id="mark-incorrect">✗ Greșit</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="navigation-buttons">
+                        <button class="btn btn--primary" id="next-question" disabled>Următoarea Întrebare</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="quiz-stats">
+                <div class="score-display">
+                    <span>Scor: <span id="current-score">0</span>/<span id="questions-answered">0</span></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quiz Summary -->
+        <div id="quiz-summary" class="quiz-summary hidden">
+            <div class="summary-card card">
+                <h2>Quiz Finalizat!</h2>
+                <div class="final-score">
+                    <h3>Scorul Final</h3>
+                    <div class="score-circle">
+                        <span class="score-number" id="final-score">0</span>
+                        <span class="score-total">/<span id="final-total">455</span></span>
+                    </div>
+                    <p class="score-percentage" id="score-percentage">0%</p>
+                </div>
+                
+                <div class="summary-actions">
+                    <button class="btn btn--primary btn--lg" id="new-quiz">Începe Quiz Nou</button>
+                    <button class="btn btn--outline" id="back-home">Înapoi la Prima Pagină</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
